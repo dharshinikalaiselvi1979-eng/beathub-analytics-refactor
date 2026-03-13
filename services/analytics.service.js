@@ -1,13 +1,12 @@
 const ListeningHistory = require("../models/listeningHistory.model");
-
 const trendingPipeline = require("../pipelines/trendingSongs.pipeline");
-const artistStatsPipeline = require("../pipelines/artistStats.pipeline");
+const artistPipeline = require("../pipelines/artistStats.pipeline");
 
 exports.getTrendingSongs = async () => {
-  return await ListeningHistory.aggregate(trendingPipeline);
+  return await ListeningHistory.aggregate(trendingPipeline).allowDiskUse(true);
 };
 
 exports.getArtistStats = async (artistId) => {
-  const pipeline = artistStatsPipeline(artistId);
+  const pipeline = artistPipeline(artistId);
   return await ListeningHistory.aggregate(pipeline);
 };
