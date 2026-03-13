@@ -7,20 +7,20 @@ const listeningHistorySchema = new mongoose.Schema({
   },
   songId: {
     type: String,
-    required: true
+    required: true,
+    index: true
   },
   artistId: {
     type: String,
-    required: true
+    required: true,
+    index: true
   },
   playCount: {
     type: Number,
     default: 1
-  },
-  createdAt: {
-    type: Date,
-    default: Date.now
   }
+}, {
+  timestamps: true
 });
 
 module.exports = mongoose.model("ListeningHistory", listeningHistorySchema);
