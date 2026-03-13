@@ -10,5 +10,12 @@ module.exports = [
   },
   {
     $limit: 10
+  },
+  {
+    $project: {
+      songId: "$_id",
+      totalPlays: 1,
+      _id: 0
+    }
   }
 ];
