@@ -20,3 +20,4 @@ Returns top trending songs.
 
 GET /analytics/artist/:artistId  
 Returns statistics for a specific artist.
+BeatHub Analytics Refactor Backend Assignment
